@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Civic Fix — Report Civic Issues</title>
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -23,6 +22,8 @@
       --card: #ffffff;
       --warn: #F9A825;
       --danger: #C62828;
+      --shadow: rgba(20, 30, 50, 0.08);
+      --focus: #0b6ec6;
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +35,12 @@
       line-height: 1.5;
     }
 
-    /* Header */
+    a, button, input, select, textarea { font: inherit; }
+    :focus-visible {
+      outline: 3px solid rgba(11, 110, 198, 0.25);
+      outline-offset: 2px;
+    }
+
     header {
       background: var(--blue);
       color: #fff;
@@ -43,6 +49,7 @@
       top: 0;
       z-index: 10;
     }
+
     .nav {
       max-width: 1100px;
       margin: 0 auto;
@@ -51,50 +58,43 @@
       gap: 16px;
       justify-content: space-between;
     }
+
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
+
     .brand img {
       height: 42px;
       width: 42px;
       object-fit: cover;
       border-radius: 8px;
       background: #fff;
+      display: block;
     }
-    .brand .title {
-      font-weight: 700;
-      font-size: 18px;
-      margin: 0;
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-    }
+
+    .brand .title { font-weight: 700; font-size: 18px; margin: 0; }
+    .brand .subtitle { margin: 0; font-size: 12px; color: #eaf4ff; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
     .nav-links a {
       color: #eaf4ff;
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
     }
-    .nav-links a:hover {
-      text-decoration: underline;
-    }
+    .nav-links a:hover, .nav-links a:focus-visible { text-decoration: underline; }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, var(--green), var(--blue));
       color: #fff;
       padding: 48px 24px;
     }
-    .hero-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      text-align: center;
-    }
+
+    .hero-wrap { max-width: 1100px; margin: 0 auto; text-align: center; }
     .hero h1 {
-      font-size: 34px;
+      font-size: clamp(2rem, 4vw, 2.5rem);
       margin: 0 0 10px;
       font-weight: 800;
       letter-spacing: 0.2px;
@@ -103,56 +103,44 @@
       max-width: 720px;
       margin: 0 auto 22px;
       color: #eef6ff;
+      font-size: 1.02rem;
     }
     .hero .cta {
       display: inline-block;
-      background: #ffffff;
+      background: #fff;
       color: var(--blue-600);
       font-weight: 700;
       padding: 10px 16px;
       border-radius: 8px;
       text-decoration: none;
       border: 2px solid #fff;
+      transition: 0.2s ease;
+    }
+    .hero .cta:hover, .hero .cta:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
     }
 
-    /* Layout containers */
-    .container {
-      max-width: 1100px;
-      margin: 24px auto;
-      padding: 0 24px;
-    }
-
-    /* Card */
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 24px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(20, 30, 50, 0.08);
+      box-shadow: 0 4px 14px var(--shadow);
       padding: 18px;
     }
-    .card h2 {
-      margin: 0 0 10px;
-      font-size: 20px;
-      color: var(--blue-600);
-    }
-    .sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 16px;
-    }
+    .card h2 { margin: 0 0 10px; font-size: 20px; color: var(--blue-600); }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
 
-    /* Form */
-    form {
-      display: grid;
-      gap: 14px;
-    }
+    form { display: grid; gap: 14px; }
     label {
       font-weight: 600;
       font-size: 14px;
       margin-bottom: 6px;
       display: inline-block;
     }
-    input[type="text"], input[type="email"], select, textarea {
+
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -160,62 +148,60 @@
       background: #fff;
       font-size: 14px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus,
+    select:focus, textarea:focus {
+      border-color: var(--focus);
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.12);
+    }
+
     textarea { min-height: 110px; resize: vertical; }
     input[type="file"] {
       border: 1px dashed var(--border);
       padding: 12px;
       border-radius: 8px;
       background: #fcfcfd;
+      width: 100%;
     }
 
-    .grid-2 {
-      display: grid;
-      gap: 12px;
-    }
+    .grid-2 { display: grid; gap: 12px; }
     @media (min-width: 860px) {
       .grid-2 { grid-template-columns: 1fr 1fr; }
+      .kpis { grid-template-columns: repeat(3, 1fr); }
+      .issues { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn {
       padding: 10px 14px;
       border-radius: 8px;
       border: none;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.2s ease;
     }
-    .btn-primary {
-      background: var(--green);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--green-700); }
-    .btn-outline {
-      background: #fff; color: var(--blue-600);
-      border: 2px solid var(--blue-600);
-    }
-    .btn-outline:hover {
-      background: #eef6ff;
-    }
-
+    .btn:hover, .btn:focus-visible { transform: translateY(-1px); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover, .btn-primary:focus-visible { background: var(--green-700); }
+    .btn-outline { background: #fff; color: var(--blue-600); border: 2px solid var(--blue-600); }
+    .btn-outline:hover, .btn-outline:focus-visible { background: #eef6ff; }
     .hint { color: var(--muted); font-size: 12px; }
 
-    /* Image preview */
     .preview {
-      display: grid; place-items: center;
-      width: 100%; min-height: 140px;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 140px;
       border: 1px dashed var(--border);
-      border-radius: 8px; background: #fcfcfd;
-      overflow: hidden; margin-top: 6px;
+      border-radius: 8px;
+      background: #fcfcfd;
+      overflow: hidden;
+      margin-top: 6px;
     }
-    .preview img { width: 100%; height: auto; object-fit: cover; }
+    .preview img { width: 100%; height: auto; object-fit: cover; display: block; }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -231,13 +217,7 @@
       z-index: 100;
     }
 
-    /* KPI section */
-    .kpis {
-      display: grid;
-      gap: 12px;
-      margin-top: 14px;
-    }
-    @media (min-width: 860px) { .kpis { grid-template-columns: repeat(3, 1fr); } }
+    .kpis { display: grid; gap: 12px; margin-top: 14px; }
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
@@ -248,18 +228,8 @@
     .kpi .n { font-size: 22px; font-weight: 800; }
     .kpi .lbl { font-size: 12px; color: var(--muted); }
 
-    /* Recent issues */
-    .issues {
-      display: grid;
-      gap: 12px;
-    }
-    @media (min-width: 860px) { .issues { grid-template-columns: repeat(3, 1fr); } }
-    .issue-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fff;
-    }
+    .issues { display: grid; gap: 12px; }
+    .issue-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff; }
     .issue-card h3 { margin: 0 0 6px; font-size: 16px; }
     .status {
       display: inline-block;
@@ -273,15 +243,9 @@
     .progress { background: var(--warn); color: #111; }
     .resolved { background: var(--green); }
 
-    /* Map embed container */
-    .map-embed {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
-    }
+    .map-embed { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+    .map-embed iframe { display: block; width: 100%; height: 360px; border: 0; }
 
-    /* Footer */
     footer {
       margin-top: 28px;
       background: #0f172a;
@@ -291,21 +255,25 @@
       border-top: 4px solid var(--blue);
       font-size: 14px;
     }
+
+    @media (max-width: 640px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 10px; }
+      .card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
   <header>
     <div class="nav">
       <div class="brand">
         <img src="logo.png" alt="Civic Fix Logo" />
         <div>
           <p class="title">Civic Fix</p>
-          <p style="margin:0; font-size:12px; color:#eaf4ff;">Crowdsourced civic issue reporting</p>
+          <p class="subtitle">Crowdsourced civic issue reporting</p>
         </div>
       </div>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#report">Report</a>
         <a href="#recent">Recent</a>
         <a href="#map">Map</a>
@@ -313,227 +281,295 @@
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-wrap">
-      <h1>Report civic issues in seconds</h1>
-      <p>See something off? A pothole, broken streetlight, garbage overflow, or water leak—submit a report and help the city act faster.</p>
-      <a class="cta" href="#report">Report an issue</a>
+  <main>
+    <section class="hero" aria-label="Civic issues overview">
+      <div class="hero-wrap">
+        <h1>Report civic issues in seconds</h1>
+        <p>See something off? A pothole, broken streetlight, garbage overflow, or water leak—submit a report and help the city act faster.</p>
+        <a class="cta" href="#report">Report an issue</a>
+      </div>
+    </section>
+
+    <div class="container" aria-label="Issue statistics">
+      <div class="kpis">
+        <div class="kpi"><div class="n" id="kpi-total">128</div><div class="lbl">Total issues</div></div>
+        <div class="kpi"><div class="n" id="kpi-progress">42</div><div class="lbl">In progress</div></div>
+        <div class="kpi"><div class="n" id="kpi-resolved">71</div><div class="lbl">Resolved</div></div>
+      </div>
     </div>
-  </section>
 
-  <!-- KPIs -->
-  <div class="container">
-    <div class="kpis">
-      <div class="kpi"><div class="n" id="kpi-total">128</div><div class="lbl">Total issues</div></div>
-      <div class="kpi"><div class="n" id="kpi-progress">42</div><div class="lbl">In progress</div></div>
-      <div class="kpi"><div class="n" id="kpi-resolved">71</div><div class="lbl">Resolved</div></div>
-    </div>
-  </div>
-
-  <!-- Report form -->
-  <div class="container" id="report">
-    <div class="card">
-      <h2>Submit a new issue</h2>
-      <p class="sub">Add a photo, describe the issue, pick a category, and let us auto-detect your location if you’re on-site.</p>
-      <form id="issueForm">
-        <!-- Reporter details -->
-        <div class="grid-2">
-          <div>
-            <label for="name">Your name</label>
-            <input type="text" id="name" placeholder="Enter your name" required />
-          </div>
-          <div>
-            <label for="contact">Email or phone</label>
-            <input type="text" id="contact" placeholder="Enter your email or phone" required />
-          </div>
-        </div>
-
-        <!-- Photo -->
-        <div>
-          <label for="photo">Upload photo</label>
-          <input type="file" id="photo" accept="image/*" />
-          <div class="hint">Clear photo helps staff assess and prioritize the issue.</div>
-          <div class="preview" id="photoPreview"><span class="hint">Image preview appears here after selection.</span></div>
-        </div>
-
-        <!-- Description -->
-        <div>
-          <label for="description">Description</label>
-          <textarea id="description" placeholder="e.g., Large pothole near XYZ school on the main road." required></textarea>
-          <div class="hint">Be specific. Mention landmarks and safety risks.</div>
-        </div>
-
-        <!-- Category + Location -->
-        <div class="grid-2">
-          <div>
-            <label for="category">Category</label>
-            <select id="category" required>
-              <option value="">Select category</option>
-              <option>Road</option>
-              <option>Lighting</option>
-              <option>Garbage</option>
-              <option>Water</option>
-              <option>Public Safety</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div>
-            <label>Location</label>
-            <div class="grid-2">
-              <input type="text" id="lat" placeholder="Latitude" />
-              <input type="text" id="lng" placeholder="Longitude" />
+    <div class="container" id="report">
+      <div class="card">
+        <h2>Submit a new issue</h2>
+        <p class="sub">Add a photo, describe the issue, pick a category, and let us auto-detect your location if you’re on-site.</p>
+        <form id="issueForm" novalidate>
+          <div class="grid-2">
+            <div>
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
             </div>
-            <div class="actions" style="margin-top:8px;">
-              <button type="button" class="btn btn-outline" id="detectBtn">Auto detect location</button>
-              <span class="hint">Allow browser GPS to fill coordinates automatically.</span>
+            <div>
+              <label for="contact">Email or phone</label>
+              <input type="text" id="contact" name="contact" inputmode="email" placeholder="Enter your email or phone" required />
             </div>
           </div>
-        </div>
 
-        <!-- Submit -->
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">Submit issue</button>
-          <span class="hint">Demo prototype — submissions are stored locally in your browser.</span>
-        </div>
-      </form>
+          <div>
+            <label for="photo">Upload photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*" />
+            <div class="hint">Clear photo helps staff assess and prioritize the issue. Maximum size: 5MB.</div>
+            <div class="preview" id="photoPreview" aria-live="polite"><span class="hint">Image preview appears here after selection.</span></div>
+          </div>
+
+          <div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="e.g., Large pothole near XYZ school on the main road." required></textarea>
+            <div class="hint">Be specific. Mention landmarks and safety risks.</div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option>Road</option>
+                <option>Lighting</option>
+                <option>Garbage</option>
+                <option>Water</option>
+                <option>Public Safety</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="lat">Location</label>
+              <div class="grid-2">
+                <input type="text" id="lat" name="lat" placeholder="Latitude" aria-label="Latitude" />
+                <input type="text" id="lng" name="lng" placeholder="Longitude" aria-label="Longitude" />
+              </div>
+              <div class="actions" style="margin-top:8px;">
+                <button type="button" class="btn btn-outline" id="detectBtn">Auto detect location</button>
+                <span class="hint">Allow browser GPS to fill coordinates automatically.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Submit issue</button>
+            <span class="hint">Demo prototype — submissions are stored locally in your browser.</span>
+          </div>
+        </form>
+      </div>
     </div>
-  </div>
 
-  <!-- Recent issues -->
-  <div class="container" id="recent">
-    <div class="card">
-      <h2>Recent issues</h2>
-      <p class="sub">These are sample reports and your local submissions. Use them for demo storytelling.</p>
-      <div class="issues" id="issuesList">
-        <!-- Sample cards -->
-        <div class="issue-card">
-          <h3>Pothole near City Mall</h3>
-          <p>Large pothole causing traffic problems.</p>
-          <p class="hint">Jaipur — Lat: 26.9124 | Lng: 75.7873</p>
-          <span class="status new">New</span>
-        </div>
-        <div class="issue-card">
-          <h3>Streetlight not working — Sector 5</h3>
-          <p>Street remains dark at night; safety risk.</p>
-          <p class="hint">Jaipur — Lat: 26.9150 | Lng: 75.7800</p>
-          <span class="status progress">In Progress</span>
-        </div>
-        <div class="issue-card">
-          <h3>Garbage overflow near Park Gate</h3>
-          <p>Bins overflowing; foul smell reported.</p>
-          <p class="hint">Jaipur — Lat: 26.9132 | Lng: 75.7891</p>
-          <span class="status resolved">Resolved</span>
+    <div class="container" id="recent">
+      <div class="card">
+        <h2>Recent issues</h2>
+        <p class="sub">These are sample reports and your local submissions. Use them for demo storytelling.</p>
+        <div class="issues" id="issuesList" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="container" id="map">
+      <div class="card">
+        <h2>City issues map (demo)</h2>
+        <p class="sub">This embedded map showcases a general area. Use location from your form to navigate and present context.</p>
+        <div class="map-embed">
+          <iframe
+            title="City Map"
+            src="https://www.google.com/maps?q=Jaipur%20India&z=12&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <!-- Map embed -->
-  <div class="container" id="map">
-    <div class="card">
-      <h2>City issues map (demo)</h2>
-      <p class="sub">This embedded map showcases a general area. Use location from your form to navigate and present context.</p>
-      <div class="map-embed">
-        <!-- Simple Google Maps embed focused on Jaipur -->
-        <iframe
-          title="City Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.357398288059!2d75.7873!3d26.9124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db3f6680d6e0f%3A0x7b0e2c32ffb3c58b!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1710000000000"
-          width="100%" height="360" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Issue submitted! (Demo only — stored locally)</div>
 
-  <!-- Toast -->
-  <div class="toast" id="toast">Issue submitted! (Demo only — stored locally)</div>
-
-  <!-- Footer -->
   <footer>
     © 2025 Civic Fix — Made by TheRuleBreakers
   </footer>
 
   <script>
-    // Image preview
+    const STORAGE_KEY = 'civicfix_issues';
+
+    const SAMPLE_ISSUES = [
+      {
+        title: 'Pothole near City Mall',
+        description: 'Large pothole causing traffic problems.',
+        city: 'Jaipur',
+        lat: '26.9124',
+        lng: '75.7873',
+        status: 'New'
+      },
+      {
+        title: 'Streetlight not working — Sector 5',
+        description: 'Street remains dark at night; safety risk.',
+        city: 'Jaipur',
+        lat: '26.9150',
+        lng: '75.7800',
+        status: 'In Progress'
+      },
+      {
+        title: 'Garbage overflow near Park Gate',
+        description: 'Bins overflowing; foul smell reported.',
+        city: 'Jaipur',
+        lat: '26.9132',
+        lng: '75.7891',
+        status: 'Resolved'
+      }
+    ];
+
     const photoInput = document.getElementById('photo');
     const photoPreview = document.getElementById('photoPreview');
-    photoInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) {
-        photoPreview.innerHTML = '<span class="hint">Image preview appears here after selection.</span>';
-        return;
-      }
-      const url = URL.createObjectURL(file);
-      photoPreview.innerHTML = '<img alt="preview" src="' + url + '"/>';
-    });
-
-    // Detect location
-    document.getElementById('detectBtn').addEventListener('click', () => {
-      if (!navigator.geolocation) {
-        alert('Geolocation not supported by your browser.');
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          document.getElementById('lat').value = pos.coords.latitude.toFixed(6);
-          document.getElementById('lng').value = pos.coords.longitude.toFixed(6);
-        },
-        () => alert('Unable to fetch location. Please allow access and try again.')
-      );
-    });
-
-    // Local storage helpers
-    const STORAGE_KEY = 'civicfix_issues';
 
     function loadIssues() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(stored) ? stored : [];
       } catch {
         return [];
       }
     }
+
     function saveIssue(issue) {
       const list = loadIssues();
       list.unshift(issue);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     }
 
-    // Render issues (sample + local)
-    function renderIssues() {
-      const container = document.getElementById('issuesList');
-      // Keep initial sample cards, then add local items below them
-      const existingSamples = Array.from(container.children).slice(0, 3); // first 3 are samples
-      container.innerHTML = '';
-      existingSamples.forEach(el => container.appendChild(el));
-
-      const local = loadIssues();
-      local.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'issue-card';
-        const statusClass = item.status === 'Resolved' ? 'resolved'
-                          : item.status === 'In Progress' ? 'progress'
-                          : 'new';
-        div.innerHTML = `
-          <h3>${item.title}</h3>
-          <p>${item.description}</p>
-          <p class="hint">${item.city || 'Your area'} — Lat: ${item.lat || '-'} | Lng: ${item.lng || '-'}</p>
-          <span class="status ${statusClass}">${item.status}</span>
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    // Toast
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.style.display = 'block';
-      setTimeout(() => { toast.style.display = 'none'; }, 2000);
+      setTimeout(() => { toast.style.display = 'none'; }, 2200);
     }
 
-    // Form submission (demo)
-    document.getElementById('issueForm').addEventListener('submit', (e) => {
-      e.preventDefault();
+    function getStatusClass(status) {
+      if (status === 'Resolved') return 'resolved';
+      if (status === 'In Progress') return 'progress';
+      return 'new';
+    }
+
+    function isValidPhone(value) {
+      const digitsOnly = value.replace(/\D/g, '');
+      return digitsOnly.length >= 10 && digitsOnly.length <= 15;
+    }
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function isValidContact(value) {
+      const trimmed = value.trim();
+      return Boolean(trimmed && (isValidEmail(trimmed) || isValidPhone(trimmed)));
+    }
+
+    function isValidLatitude(value) {
+      if (!value || value.trim() === '') return true;
+      const num = Number(value);
+      return Number.isFinite(num) && num >= -90 && num <= 90;
+    }
+
+    function isValidLongitude(value) {
+      if (!value || value.trim() === '') return true;
+      const num = Number(value);
+      return Number.isFinite(num) && num >= -180 && num <= 180;
+    }
+
+    function updateKpis() {
+      const localIssues = loadIssues();
+      const total = SAMPLE_ISSUES.length + localIssues.length;
+      const progress = SAMPLE_ISSUES.filter(item => item.status === 'In Progress').length +
+        localIssues.filter(item => item.status === 'In Progress').length;
+      const resolved = SAMPLE_ISSUES.filter(item => item.status === 'Resolved').length +
+        localIssues.filter(item => item.status === 'Resolved').length;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-progress').textContent = progress;
+      document.getElementById('kpi-resolved').textContent = resolved;
+    }
+
+    function renderIssues() {
+      const container = document.getElementById('issuesList');
+      const allIssues = [...SAMPLE_ISSUES, ...loadIssues()];
+
+      container.replaceChildren(...allIssues.map(item => {
+        const article = document.createElement('article');
+        article.className = 'issue-card';
+
+        const title = document.createElement('h3');
+        title.textContent = item.title;
+
+        const description = document.createElement('p');
+        description.textContent = item.description;
+
+        const location = document.createElement('p');
+        location.className = 'hint';
+        location.textContent = `${item.city || 'Your area'} — Lat: ${item.lat || '-'} | Lng: ${item.lng || '-'}`;
+
+        const status = document.createElement('span');
+        status.className = `status ${getStatusClass(item.status)}`;
+        status.textContent = item.status || 'New';
+
+        article.append(title, description, location, status);
+        return article;
+      }));
+    }
+
+    photoInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) {
+        photoPreview.innerHTML = '<span class="hint">Image preview appears here after selection.</span>';
+        return;
+      }
+
+      if (!file.type.startsWith('image/')) {
+        photoPreview.innerHTML = '<span class="hint">Please select a valid image file.</span>';
+        photoInput.value = '';
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        photoPreview.innerHTML = '<span class="hint">Image file is too large. Please use one under 5MB.</span>';
+        photoInput.value = '';
+        return;
+      }
+
+      const url = URL.createObjectURL(file);
+      photoPreview.innerHTML = `<img alt="Preview of uploaded issue" src="${url}" />`;
+    });
+
+    document.getElementById('detectBtn').addEventListener('click', () => {
+      const button = document.getElementById('detectBtn');
+      if (!navigator.geolocation) {
+        alert('Geolocation not supported by your browser.');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Detecting...';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          document.getElementById('lat').value = position.coords.latitude.toFixed(6);
+          document.getElementById('lng').value = position.coords.longitude.toFixed(6);
+          button.disabled = false;
+          button.textContent = 'Auto detect location';
+        },
+        () => {
+          alert('Unable to fetch location. Please allow access and try again.');
+          button.disabled = false;
+          button.textContent = 'Auto detect location';
+        }
+      );
+    });
+
+    document.getElementById('issueForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+
       const name = document.getElementById('name').value.trim();
       const contact = document.getElementById('contact').value.trim();
       const description = document.getElementById('description').value.trim();
@@ -546,10 +582,24 @@
         return;
       }
 
-      // Title from category + short description
+      if (!isValidContact(contact)) {
+        alert('Please enter a valid email address or phone number.');
+        return;
+      }
+
+      if (!isValidLatitude(lat)) {
+        alert('Latitude must be between -90 and 90.');
+        return;
+      }
+
+      if (!isValidLongitude(lng)) {
+        alert('Longitude must be between -180 and 180.');
+        return;
+      }
+
       const title = `${category}: ${description.slice(0, 40)}${description.length > 40 ? '…' : ''}`;
 
-      const newIssue = {
+      saveIssue({
         id: Date.now(),
         reporter: name,
         contact,
@@ -561,21 +611,17 @@
         city: 'Jaipur',
         status: 'New',
         createdAt: new Date().toISOString()
-      };
+      });
 
-      saveIssue(newIssue);
       renderIssues();
+      updateKpis();
       showToast('Issue submitted! (Stored locally for demo)');
-      e.target.reset();
+      event.target.reset();
       photoPreview.innerHTML = '<span class="hint">Image preview appears here after selection.</span>';
-
-      // Update KPIs (simple demo logic)
-      const total = document.getElementById('kpi-total');
-      total.textContent = Number(total.textContent) + 1;
     });
 
-    // Initial render
     renderIssues();
+    updateKpis();
   </script>
 </body>
 </html>
